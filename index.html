@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Email Reply Assistant</title>
+  <meta name="description" content="Generate high-quality, contextual email replies in seconds using Google Gemini AI.">
+  
+  <!-- Fonts: Outfit for headers, Inter for UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Icons: FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background decorative elements for mesh gradient animation -->
+  <div class="mesh-gradient-bg">
+    <div class="mesh-orb orb-1"></div>
+    <div class="mesh-orb orb-2"></div>
+    <div class="mesh-orb orb-3"></div>
+  </div>
+
+  <div class="app-wrapper">
+    <!-- Header -->
+    <header class="app-header glass-card">
+      <div class="header-logo">
+        <div class="logo-icon-wrapper">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+        <div class="logo-text">
+          <h1>Reply<span>AI</span></h1>
+          <p>AI Email Assistant</p>
+        </div>
+      </div>
+      
+      <div class="header-actions">
+        <!-- API Status Indicator -->
+        <button id="btn-api-status" class="api-status-badge badge-warning" title="Click to configure API Key">
+          <span class="status-dot"></span>
+          <span class="status-label">API Key Missing</span>
+        </button>
+        
+        <!-- Theme Toggle -->
+        <button id="btn-theme-toggle" class="icon-button" aria-label="Toggle Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        
+        <!-- Settings Button -->
+        <button id="btn-settings" class="icon-button" aria-label="Open Settings" title="Configure API Key">
+          <i class="fa-solid fa-gear"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Grid Dashboard -->
+    <main class="dashboard-grid">
+      <!-- INPUT SECTION (Left Pane) -->
+      <section class="pane-container">
+        <div class="glass-card main-form-card">
+          <div class="card-header">
+            <h2 class="card-title"><i class="fa-solid fa-envelope-open-text"></i> Received Email</h2>
+            <button id="btn-clear-all" class="text-button-danger" title="Clear all fields">
+              <i class="fa-solid fa-trash-can"></i> Clear All
+            </button>
+          </div>
+          
+          <div class="input-group">
+            <div class="textarea-wrapper">
+              <textarea id="input-email" placeholder="Paste the email you received here..." rows="8" maxlength="5000"></textarea>
+              <div class="textarea-footer">
+                <span class="input-stat" id="stat-words">0 words</span>
+                <span class="input-stat" id="stat-chars">0 / 5000 chars</span>
+              </div>
+            </div>
+            <div id="email-error" class="validation-error-msg hidden">
+              <i class="fa-solid fa-circle-exclamation"></i> Please paste an email to reply to.
+            </div>
+          </div>
+
+          <!-- Configuration Grid -->
+          <div class="configs-grid">
+            <!-- Tone Selection -->
+            <div class="config-item">
+              <label for="select-tone" class="config-label">
+                <i class="fa-solid fa-masks-theater"></i> Tone of Reply
+              </label>
+              <div class="select-wrapper">
+                <select id="select-tone">
+                  <option value="Professional" selected>👔 Professional</option>
+                  <option value="Friendly">😊 Friendly</option>
+                  <option value="Formal">🏛️ Formal</option>
+                  <option value="Casual">☕ Casual</option>
+                  <option value="Apologetic">🙏 Apologetic</option>
+                  <option value="Confident">🎯 Confident</option>
+                  <option value="Persuasive">⚡ Persuasive</option>
+                  <option value="Thank You">💖 Thank You</option>
+                  <option value="Follow Up">📅 Follow Up</option>
+                  <option value="Decline Politely">🚫 Decline Politely</option>
+                </select>
+                <div class="select-arrow"><i class="fa-solid fa-chevron-down"></i></div>
+              </div>
+            </div>
+
+            <!-- Language Selection -->
+            <div class="config-item">
+              <label for="select-language" class="config-label">
+                <i class="fa-solid fa-language"></i> Language of Reply
+              </label>
+              <div class="select-wrapper">
+                <select id="select-language">
+                  <option value="English" selected>🇺🇸 English</option>
+                  <option value="Spanish">🇪🇸 Spanish</option>
+                  <option value="French">🇫🇷 French</option>
+                  <option value="German">🇩🇪 German</option>
+                  <option value="Italian">🇮🇹 Italian</option>
+                  <option value="Portuguese">🇵🇹 Portuguese</option>
+                  <option value="Japanese">🇯🇵 Japanese</option>
+                  <option value="Korean">🇰🇷 Korean</option>
+                  <option value="Chinese (Simplified)">🇨🇳 Chinese (Simplified)</option>
+                  <option value="Arabic">🇸🇦 Arabic</option>
+                  <option value="Hindi">🇮🇳 Hindi</option>
+                </select>
+                <div class="select-arrow"><i class="fa-solid fa-chevron-down"></i></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Length Selection -->
+          <div class="config-item margin-top-md">
+            <span class="config-label">
+              <i class="fa-solid fa-arrows-left-right-to-line"></i> Reply Length
+            </span>
+            <div class="radio-card-group">
+              <label class="radio-card">
+                <input type="radio" name="reply-length" value="Short" checked>
+                <div class="radio-card-content">
+                  <span class="radio-title">Short</span>
+                </div>
+              </label>
+              
+              <label class="radio-card">
+                <input type="radio" name="reply-length" value="Medium">
+                <div class="radio-card-content">
+                  <span class="radio-title">Medium</span>
+                </div>
+              </label>
+              
+              <label class="radio-card">
+                <input type="radio" name="reply-length" value="Detailed">
+                <div class="radio-card-content">
+                  <span class="radio-title">Detailed</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Extra Instructions -->
+          <div class="config-item margin-top-md">
+            <label for="input-instructions" class="config-label">
+              <i class="fa-solid fa-list-check"></i> Extra Instructions (Optional)
+            </label>
+            <textarea id="input-instructions" placeholder="e.g., Mention the meeting on Friday, say I'm unavailable this week, keep it polite..." rows="3" maxlength="1000"></textarea>
+          </div>
+
+          <!-- Action Button -->
+          <button id="btn-generate" class="primary-button margin-top-lg" disabled>
+            <span class="btn-text">Generate Reply</span>
+            <i class="fa-solid fa-paper-plane btn-icon"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- OUTPUT SECTION (Right Pane) -->
+      <section class="pane-container">
+        <div class="glass-card result-card">
+          <div class="card-header">
+            <h2 class="card-title"><i class="fa-solid fa-sparkles"></i> Generated Reply</h2>
+            <div class="output-actions-header hidden" id="output-header-controls">
+              <!-- Reading Time and Word Count indicators -->
+              <span class="output-stat-pill" id="output-word-count">0 words</span>
+              <span class="output-stat-pill" id="output-read-time">0 min read</span>
+            </div>
+          </div>
+
+          <!-- Result Area -->
+          <div class="result-display-wrapper">
+            <!-- Empty/Idle State -->
+            <div id="output-state-empty" class="state-container">
+              <div class="state-icon-wrapper">
+                <i class="fa-regular fa-envelope"></i>
+              </div>
+              <h3>No Reply Generated Yet</h3>
+              <p>Configure the options and click <strong>Generate Reply</strong> to create a tailored AI email response.</p>
+            </div>
+
+            <!-- Loading State -->
+            <div id="output-state-loading" class="state-container hidden">
+              <div class="skeleton-loader">
+                <div class="skeleton-line title"></div>
+                <div class="skeleton-line paragraph"></div>
+                <div class="skeleton-line paragraph"></div>
+                <div class="skeleton-line paragraph"></div>
+                <div class="skeleton-line signature"></div>
+              </div>
+              <div class="loading-overlay">
+                <div class="spinner"></div>
+                <p>Gemini is composing your reply...</p>
+              </div>
+            </div>
+
+            <!-- Content State -->
+            <div id="output-state-content" class="state-container hidden">
+              <!-- Suggested Subject Lines -->
+              <div id="subject-lines-container" class="subject-lines-section margin-bottom-md hidden">
+                <span class="section-subtitle">
+                  <i class="fa-solid fa-tags"></i> Suggested Subject Lines (Click to copy)
+                </span>
+                <div id="subject-list" class="subject-list">
+                  <!-- JS will insert subjects here -->
+                </div>
+              </div>
+              
+              <span class="section-subtitle">
+                <i class="fa-solid fa-envelope"></i> Email Body
+              </span>
+              <div id="output-text" class="email-body-content" tabindex="0"></div>
+            </div>
+            
+            <!-- Error State -->
+            <div id="output-state-error" class="state-container hidden">
+              <div class="state-icon-wrapper error">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+              </div>
+              <h3>Generation Failed</h3>
+              <p id="error-description">An error occurred while generating the reply. Please check your API key and network connection.</p>
+              <button id="btn-error-retry" class="secondary-button margin-top-md">
+                <i class="fa-solid fa-rotate-right"></i> Try Again
+              </button>
+            </div>
+          </div>
+
+          <!-- Result Footer Actions -->
+          <div class="result-actions-footer hidden" id="output-footer-controls">
+            <button id="btn-copy" class="action-button-success" title="Copy reply to clipboard">
+              <i class="fa-regular fa-copy"></i> Copy Reply
+            </button>
+            <div class="footer-btn-group">
+              <button id="btn-download" class="action-button-secondary" title="Download as text file">
+                <i class="fa-solid fa-download"></i> Download .TXT
+              </button>
+              <button id="btn-regenerate" class="action-button-secondary" title="Regenerate with same options">
+                <i class="fa-solid fa-rotate-right"></i> Regenerate
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prompt Preview Box (Optional/Bonus UI feature showing what prompt went to Gemini) -->
+        <div class="glass-card prompt-preview-card margin-top-md">
+          <button id="btn-toggle-prompt" class="prompt-preview-header">
+            <span><i class="fa-solid fa-code"></i> View Gemini Prompt Template</span>
+            <i class="fa-solid fa-chevron-down arrow-icon"></i>
+          </button>
+          <div id="prompt-preview-body" class="prompt-preview-body collapsed">
+            <pre><code id="prompt-preview-code">Loading prompt template...</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- HISTORY SECTION -->
+      <section class="pane-container history-section">
+        <div class="glass-card history-card">
+          <div class="card-header">
+            <h2 class="card-title"><i class="fa-solid fa-clock-rotate-left"></i> Reply History</h2>
+            <button id="btn-clear-history" class="text-button-danger" title="Clear all history">
+              <i class="fa-solid fa-trash-can"></i> Clear History
+            </button>
+          </div>
+          
+          <div class="history-search-bar">
+            <div class="search-input-wrapper">
+              <i class="fa-solid fa-magnifying-glass search-icon"></i>
+              <input type="text" id="input-history-search" placeholder="Search saved replies by tone, language, or content...">
+            </div>
+          </div>
+          
+          <div class="history-list-wrapper">
+            <!-- Empty history state -->
+            <div id="history-state-empty" class="state-container">
+              <div class="state-icon-wrapper small">
+                <i class="fa-solid fa-history"></i>
+              </div>
+              <h4>No History Yet</h4>
+              <p>Generated replies will appear here for you to copy or load back later.</p>
+            </div>
+            
+            <!-- History list -->
+            <div id="history-list" class="history-list hidden">
+              <!-- History items go here -->
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- SETTINGS MODAL (Gemini API Configuration) -->
+  <div id="modal-settings" class="modal-overlay hidden">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-gear"></i> Gemini API Settings</h3>
+        <button id="btn-modal-close" class="icon-button-danger" aria-label="Close settings">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-description">
+          This application connects directly to Google Gemini's API. Your API key is stored <strong>locally in your browser</strong> and never sent to any third-party server besides Google's endpoint.
+        </p>
+        
+        <div class="config-item">
+          <label for="input-api-key" class="config-label">
+            Gemini API Key
+          </label>
+          <div class="api-input-wrapper">
+            <input type="password" id="input-api-key" placeholder="AIzaSy..." autocomplete="off">
+            <button id="btn-toggle-key-visibility" class="icon-button-inside" aria-label="Toggle Key Visibility">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+          <span class="input-hint">
+            Don't have a key? Get one for free from the <a href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer">Google AI Studio <i class="fa-solid fa-arrow-up-right-from-square"></i></a>.
+          </span>
+        </div>
+
+        <div class="config-item margin-top-md">
+          <label for="select-model" class="config-label">
+            Gemini Model
+          </label>
+          <div class="select-wrapper">
+            <select id="select-model">
+              <option value="gemini-1.5-flash" selected>gemini-1.5-flash (Fast & Responsive)</option>
+              <option value="gemini-1.5-pro">gemini-1.5-pro (Highly Capable & Detail-oriented)</option>
+              <option value="gemini-2.5-flash">gemini-2.5-flash (Newest Flash Model)</option>
+            </select>
+            <div class="select-arrow"><i class="fa-solid fa-chevron-down"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-settings-save" class="primary-button-small">
+          <i class="fa-solid fa-floppy-disk"></i> Save Configuration
+        </button>
+        <button id="btn-settings-clear" class="text-button-danger">
+          <i class="fa-solid fa-trash"></i> Reset Settings
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Javascript -->
+  <script src="script.js"></script>
+</body>
+</html>

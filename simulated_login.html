@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sign in - Google Accounts</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: #0f0f11;
+      color: #e3e3e3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background-color: #16161a;
+      border: 1px solid #292930;
+      border-radius: 8px;
+      padding: 40px;
+      width: 360px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+    .google-logo {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 24px;
+      letter-spacing: -0.5px;
+    }
+    .logo-g { color: #4285F4; }
+    .logo-o1 { color: #EA4335; }
+    .logo-o2 { color: #FBBC05; }
+    .logo-g2 { color: #4285F4; }
+    .logo-l { color: #34A853; }
+    .logo-e { color: #EA4335; }
+    
+    h1 {
+      font-size: 22px;
+      font-weight: 400;
+      margin: 0 0 8px 0;
+      color: #fff;
+    }
+    p {
+      font-size: 14px;
+      color: #9aa0a6;
+      margin: 0 0 28px 0;
+    }
+    .input-group {
+      text-align: left;
+      margin-bottom: 24px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      color: #8ab4f8;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    input {
+      width: 100%;
+      background-color: #1e1e24;
+      border: 1px solid #3c4043;
+      border-radius: 4px;
+      padding: 12px 14px;
+      color: #fff;
+      font-size: 15px;
+      box-sizing: border-box;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus {
+      border-color: #8ab4f8;
+      box-shadow: 0 0 0 2px rgba(138, 180, 248, 0.2);
+    }
+    .btn {
+      background-color: #8ab4f8;
+      color: #202124;
+      border: none;
+      border-radius: 4px;
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.2s;
+      margin-top: 8px;
+    }
+    .btn:hover {
+      background-color: #aecbfa;
+    }
+    .hint {
+      margin-top: 24px;
+      font-size: 11px;
+      color: #70757a;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="google-logo">
+      <span class="logo-g">G</span>
+      <span class="logo-o1">o</span>
+      <span class="logo-o2">o</span>
+      <span class="logo-g2">g</span>
+      <span class="logo-l">l</span>
+      <span class="logo-e">e</span>
+    </div>
+    <h1>Sign in</h1>
+    <p>to continue to ReplyAI (Simulation)</p>
+    
+    <form id="login-form">
+      <div class="input-group">
+        <label for="email">Email address</label>
+        <input type="email" id="email" placeholder="yourname@gmail.com" required autocomplete="off" autofocus>
+      </div>
+      <button type="submit" class="btn">Next & Sign In</button>
+    </form>
+    
+    <div class="hint">
+      This is a local demo simulation.<br>No Google passwords or credentials will be requested.
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("login-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const emailVal = document.getElementById("email").value.trim();
+      if (emailVal) {
+        if (window.opener) {
+          window.opener.postMessage({
+            type: "SIMULATED_LOGIN_SUCCESS",
+            email: emailVal
+          }, "*");
+        }
+        window.close();
+      }
+    });
+  </script>
+</body>
+</html>
